@@ -32,6 +32,9 @@ public class Account {
         if (amount <= 0) {
             throw new IllegalArgumentException("withdrawal must be positive");
         }
+        if (amount > balance) {
+            throw new InsufficientFundsException(owner, amount, balance);
+        }
         balance -= amount;
     }
 }
